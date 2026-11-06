@@ -1,0 +1,10 @@
+/*
+!/.gitignore
+!/README.md
+!/sync-projects.ps1
+!/codex-model-policy.ps1
+!/normalize-hooks-bom.py
+!/templates/
+/templates/*
+!/templates/stockinvest-log-gate.sh
+!/templates/stockinvest-log-gate.ps1
