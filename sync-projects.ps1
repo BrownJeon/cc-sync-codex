@@ -140,7 +140,15 @@ function Write-Or-Check([string]$Project, [string]$RelativePath, [string]$Conten
         # BOM only for .ps1 (Windows PowerShell 5.1 needs it to read Korean literals). Everything else is written BOM-less on every
         # runtime: 5.1's 'Set-Content -Encoding UTF8' adds a BOM, which makes bash print "#!/usr/bin/env: No such file" on each hook call.
         $encoding = [System.Text.UTF8Encoding]::new($path.EndsWith('.ps1', [System.StringComparison]::OrdinalIgnoreCase))
+        # StockInvest tracks both generated log hooks as executable. WriteAllText
+        # preserves the mode on existing files but creates missing files without it.
+        $newStockInvestLogHook = $null -eq $current -and $Project -ceq 'StockInvest' -and
+            $RelativePath -cin @('.codex/hooks/agent-vault/log-gate.sh', '.codex/hooks/agent-vault/log-gate.ps1')
         [System.IO.File]::WriteAllText($path, $content, $encoding)
+        if ($newStockInvestLogHook -and [System.IO.Path]::DirectorySeparatorChar -eq '/') {
+            & chmod a+x -- $path
+            if ($LASTEXITCODE -ne 0) { throw "Could not restore executable mode for $Project/$RelativePath" }
+        }
         Write-Output "Updated $Project/$RelativePath"
     }
 }
