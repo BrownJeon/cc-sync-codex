@@ -6,6 +6,8 @@
 !/codex_model_policy.py
 !/cc_sync_common.py
 !/sync-agent-bridge.py
+!/sync-agent-bridge.ps1
+!/sync-procedure-blocks.py
 !/codex-model-policy.ps1
 !/normalize-hooks-bom.py
 !/templates/
