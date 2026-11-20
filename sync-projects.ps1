@@ -9,7 +9,8 @@ $backupRoot = Join-Path $PSScriptRoot ('backups/project-sync-' + (Get-Date -Form
 $projects = @(
     'TheRoute', 'bjj-trainning', 'HOME-SERVER_CONFIG', 'TradingInvest',
     'StockInvest', 'home-m4-api', 'TheCareerMng', 'OdinueAnalysis',
-    'TheThinker', 'OdinueDispatch', 'VoiceVault', 'TheMeal', 'TheKaiwa', 'TheAdmin'
+    'TheThinker', 'OdinueDispatch', 'VoiceVault', 'TheMeal', 'TheKaiwa', 'TheAdmin',
+    'TheSecondBrain'
 )
 $drift = [System.Collections.Generic.List[string]]::new()
 # Roles that must not become Codex roles (agent-tool-bridge.md): TheKaiwa tutor.md is an app runtime persona.
@@ -214,7 +215,7 @@ function Convert-GuideForCodex([string]$Text, [string[]]$KeepAsClaude) {
     $heading = '(?m)^## 에이전트 팀[ \t]*\n'
     if (-not [regex]::IsMatch($body, $heading)) { throw 'AGENTS.md generation: the "## 에이전트 팀" heading was not found in CLAUDE.md.' }
     $body = [regex]::Replace($body, $heading, { param($m) $m.Value + "`n" + $note.TrimEnd() + "`n" }, 1)
-    return "<!-- Generated from CLAUDE.md by cc-sync-codex/sync-projects.ps1. Edit CLAUDE.md, then run the script. -->`n`n" + $body.TrimEnd() + "`n"
+    return "<!-- Generated from CLAUDE.md by cc-sync-codex/sync-projects.py. Edit CLAUDE.md, then run the script. -->`n`n" + $body.TrimEnd() + "`n"
 }
 
 # Shared policy also generates the workspace-level Codex role templates.
@@ -262,7 +263,7 @@ function Convert-RoleForCodex($Role, [string[]]$KeepAsClaude) {
     $descriptionText = (Convert-ClaudePathsForCodex $Role.Description $KeepAsClaude).Replace('CLAUDE.md', 'AGENTS.md')
     $description = ConvertTo-Json -InputObject $descriptionText -Compress
     $tomlBody = $body.Replace('\', '\\').Replace('"', '\"')
-    $rendered = "# Generated from .claude/agents/$($Role.Name).md. Edit the Claude source, then run cc-sync-codex/sync-projects.ps1.`nname = $name`ndescription = $description`ndeveloper_instructions = `"`"`"$tomlBody`"`"`"`n"
+    $rendered = "# Generated from .claude/agents/$($Role.Name).md. Edit the Claude source, then run cc-sync-codex/sync-projects.py.`nname = $name`ndescription = $description`ndeveloper_instructions = `"`"`"$tomlBody`"`"`"`n"
     return Set-CodexRoleModel $rendered $Role.Name
 }
 
@@ -664,7 +665,7 @@ foreach ($project in $projects) {
         $body = Get-Content -LiteralPath $claudeGuide -Raw -Encoding UTF8
         $body = $body.Replace('CLAUDE.md', 'AGENTS.md')
         $body = $body.Replace('.claude/agents/', '.codex/agents/')
-        $body = "<!-- Generated from CLAUDE.md by cc-sync-codex/sync-projects.ps1. Preserve project facts in the source. -->`n`n" + $body
+        $body = "<!-- Generated from CLAUDE.md by cc-sync-codex/sync-projects.py. Preserve project facts in the source. -->`n`n" + $body
         Write-Or-Check $project 'AGENTS.md' $body
     }
 
