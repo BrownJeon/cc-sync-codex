@@ -5,9 +5,13 @@
 !/sync-projects.py
 !/codex_model_policy.py
 !/cc_sync_common.py
+!/sync-agent-bridge.py
 !/codex-model-policy.ps1
 !/normalize-hooks-bom.py
 !/templates/
 /templates/*
 !/templates/stockinvest-log-gate.sh
 !/templates/stockinvest-log-gate.ps1
+!/tests/
+/tests/*
+!/tests/*.py
