@@ -21,7 +21,8 @@ $roleExclusions = @{ 'TheKaiwa' = @('tutor') }
 # Projects whose AGENTS.md is generated in full from CLAUDE.md (2026-10-22). Every other project keeps its AGENTS.md (project-specific Codex
 # policy is preserved) and only the common-principles section follows CLAUDE.md. StockInvest is opted in because its AGENTS.md had drifted
 # into a stale copy of the coin project (TradingInvest) and held no Codex-only content worth preserving.
-$generatedGuideProjects = @('StockInvest')
+# TheAdmin joined 2026-11-20 (user decision): its own scripts/sync-agent-instructions.mjs was retired in favour of this generator.
+$generatedGuideProjects = @('StockInvest', 'TheAdmin')
 
 function Test-RoleExcluded([string]$Project, [string]$Name) {
     if ($globalRoleExclusions -contains $Name) { return $true }

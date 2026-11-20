@@ -133,6 +133,8 @@ class LiteralFidelityTests(unittest.TestCase):
         projects = re.search(r'\$projects = @\((.*?)\)', source, re.S).group(1)
         self.assertEqual(sp.PROJECTS, tuple(re.findall(r"'([^']+)'", projects)))
         self.assertIn('TheSecondBrain', sp.PROJECTS)
+        guides = re.search(r'\$generatedGuideProjects = @\((.*?)\)', source).group(1)
+        self.assertEqual(sp.GENERATED_GUIDE_PROJECTS, tuple(re.findall(r"'([^']+)'", guides)))
         # Both generators name the Python port in generated headers (user decision 2026-11-20), so their outputs stay identical.
         headers = [line for line in source.splitlines() if 'Generated from' in line and 'cc-sync-codex/' in line]
         self.assertEqual(len(headers), 3)

@@ -53,7 +53,8 @@ GLOBAL_ROLE_EXCLUSIONS = ('codex',)
 ROLE_EXCLUSIONS = {'TheKaiwa': ('tutor',)}
 # Projects whose AGENTS.md is generated in full from CLAUDE.md (2026-10-22). Every other project keeps its AGENTS.md (project-specific
 # Codex policy is preserved) and only the common-principles section follows CLAUDE.md.
-GENERATED_GUIDE_PROJECTS = ('StockInvest',)
+# TheAdmin joined 2026-11-20 (user decision): its own scripts/sync-agent-instructions.mjs was retired in favour of this generator.
+GENERATED_GUIDE_PROJECTS = ('StockInvest', 'TheAdmin')
 DEMO_PROMPT_DEFAULT_PROJECTS = ('StockInvest', 'bjj-trainning')
 STOCKINVEST_LOG_HOOKS = ('.codex/hooks/agent-vault/log-gate.sh', '.codex/hooks/agent-vault/log-gate.ps1')
 
