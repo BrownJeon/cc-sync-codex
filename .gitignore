@@ -8,6 +8,8 @@
 !/sync-agent-bridge.py
 !/sync-agent-bridge.ps1
 !/sync-procedure-blocks.py
+!/procedure-guide-block.md
+!/procedure-leader-block.md
 !/codex-model-policy.ps1
 !/normalize-hooks-bom.py
 !/templates/
